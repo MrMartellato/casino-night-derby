@@ -1056,7 +1056,7 @@
       disabledAttr +
       ">Print card</button>" +
       "</div>" +
-      '<p class="form-hint">Odds are whole-ticket multipliers. A ×4 horse returns 4 tickets for every 1 ticket wagered, including the stake. Edit the card before betting begins; changing odds after wagers are placed is not recommended.</p>';
+      '<p class="form-hint">Odds are whole-ticket multipliers from ×3 to ×12 (maximum ×12). A ×4 horse returns 4 tickets for every 1 ticket wagered, including the stake. Edit the card before betting begins; changing odds after wagers are placed is not recommended.</p>';
 
     const countdownValues = [0, 3, 5, 10];
     if (!countdownValues.includes(countdown)) countdownValues.push(countdown);
@@ -1747,7 +1747,11 @@
       const index = Number(field.dataset.index);
       const horse = state.current.horses[index];
       if (!horse) return;
-      const value = U.clamp(Math.round(Number(field.value) || horse.odds), 2, 200);
+      const value = U.clamp(
+        Math.round(Number(field.value) || horse.odds),
+        D.minOdds,
+        D.maxOdds
+      );
       horse.odds = value;
       field.value = String(value);
       lastBoardKey = "";

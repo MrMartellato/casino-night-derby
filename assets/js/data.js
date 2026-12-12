@@ -218,20 +218,24 @@
     "#a16a48"
   ];
 
+  // Fixed-odds cards capped at 12× to keep the maximum payout per ticket predictable.
+  // Every profile has eight prices and a built-in overround (sum of 1/odds > 1).
+  const minOdds = 3;
+  const maxOdds = 12;
   const oddsProfiles = [
-    [3, 4, 5, 7, 9, 12, 15, 20],
-    [3, 4, 6, 8, 10, 12, 15, 25],
-    [3, 5, 6, 7, 9, 12, 18, 30],
-    [3, 4, 5, 8, 10, 14, 18, 25],
-    [3, 4, 6, 7, 8, 10, 14, 25],
-    [3, 4, 5, 6, 9, 10, 15, 30],
-    [3, 5, 6, 8, 10, 12, 15, 20],
-    [3, 4, 5, 7, 8, 10, 12, 25],
-    [4, 5, 6, 7, 9, 12, 18, 30],
-    [3, 4, 6, 9, 10, 12, 18, 25]
+    [3, 5, 6, 7, 9, 10, 12, 12],
+    [3, 4, 6, 8, 10, 11, 12, 12],
+    [3, 5, 7, 8, 9, 10, 12, 12],
+    [4, 5, 6, 7, 8, 10, 12, 12],
+    [4, 5, 6, 7, 9, 10, 11, 12],
+    [4, 5, 6, 8, 9, 10, 11, 12],
+    [4, 5, 7, 8, 9, 10, 11, 12],
+    [4, 5, 6, 9, 10, 11, 12, 12],
+    [3, 4, 5, 8, 10, 11, 12, 12],
+    [4, 5, 7, 8, 10, 11, 12, 12]
   ];
 
-  const oddsChoices = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 18, 20, 25, 30, 40, 50];
+  const oddsChoices = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
   const defaults = {
     eventName: "Casino Night Derby",
@@ -250,6 +254,8 @@
     skins,
     oddsProfiles,
     oddsChoices,
+    minOdds,
+    maxOdds,
     defaults
   };
 })();

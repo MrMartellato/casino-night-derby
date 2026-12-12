@@ -120,7 +120,9 @@
         name: sanitizeName(h.name, 30, "Untitled Runner"),
         jockey: sanitizeName(h.jockey, 24, "T. B. D."),
         silk: Number.isFinite(Number(h.silk)) ? U.clamp(Number(h.silk), 0, 7) : i,
-        odds: Number.isFinite(odds) ? U.clamp(Math.round(odds), 2, 200) : 10,
+        odds: Number.isFinite(odds)
+          ? U.clamp(Math.round(odds), D.minOdds, D.maxOdds)
+          : 10,
         coat: Number.isFinite(Number(h.coat)) ? U.clamp(Number(h.coat), 0, 7) : i,
         skin: Number.isFinite(Number(h.skin)) ? U.clamp(Number(h.skin), 0, 7) : i % 8
       });
@@ -145,7 +147,7 @@
               winner: {
                 num: Number(item.winner.num) || 1,
                 name: sanitizeName(item.winner.name, 30, "Winner"),
-                odds: Number(item.winner.odds) || 3
+                odds: U.clamp(Number(item.winner.odds) || D.minOdds, D.minOdds, D.maxOdds)
               },
               second: sanitizeName(item.second, 30, ""),
               photo: Boolean(item.photo),
@@ -259,7 +261,8 @@
     const n = horses.length;
     const beta = 0.94 + rng() * 0.13;
     const scores = horses.map(function (horse) {
-      const implied = Math.pow(1 / Math.max(2, horse.odds), beta);
+      const price = U.clamp(Number(horse.odds) || D.maxOdds, D.minOdds, D.maxOdds);
+      const implied = Math.pow(1 / price, beta);
       return Math.log(implied) + U.gumbel(rng);
     });
 

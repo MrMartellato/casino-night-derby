@@ -23,7 +23,7 @@ Everything is keyboard-friendly: `O` office, `F` fullscreen, `M` sound, `Esc` cl
 
 ## What it does
 
-- **Eight-runner card** with gate numbers, jockey silks, fixed whole-ticket multipliers, and a big-screen tote board.
+- **Eight-runner card** with gate numbers, jockey silks, fixed whole-ticket multipliers capped at ×12, and a big-screen tote board.
 - **Animated race** with a starting countdown, starting lights, live race call, dust, and a checkered finish line. Race outcomes include the occasional photo finish.
 - **Official result** with the winner, full order of finish, margins, the winning multiplier, and a quick-pay table for 1, 2, 5, 10, and 20-ticket stakes.
 - **Race Office** for running the night: start/cancel, card editor, shuffle, print, event branding, countdown length, sound, fullscreen, race log, and CSV export.
@@ -40,7 +40,8 @@ The board uses **fixed, whole-ticket multipliers**. The multiplier is the total 
 | ×3 | 3 | 9 | 30 |
 | ×5 | 5 | 15 | 50 |
 | ×12 | 12 | 36 | 120 |
-| ×30 | 30 | 90 | 300 |
+
+Every card caps the maximum multiplier at **×12**. That limits the return per ticket, but it is not a cap on the total payout if a student wagers a large number of tickets. If your event wants a maximum payout per bet slip, enforce that rule at the betting window; the site does not track wager amounts.
 
 Only **win betting** is supported. The race result screen shows the winner's multiplier and a quick table; for any other stake, multiply the number of tickets by the posted multiplier. This site does **not** take or track wagers — volunteers at the windows handle the physical tickets.
 
@@ -131,7 +132,7 @@ Most event-night changes can be made in the Race Office:
 
 - **Event name/tagline:** Event tab. It updates the header, document title, and printed card.
 - **Countdown:** Event tab. `0` starts the race immediately; `3`, `5`, and `10` are offered.
-- **Race schedule:** Card tab. Eight runners, whole-number odds from ×3 to ×50, distance from 5 furlongs to 1 mile.
+- **Race schedule:** Card tab. Eight runners, whole-number odds from ×3 to ×12, distance from 5 furlongs to 1 mile.
 - **Sound:** Header speaker button or `M`. The tones and crowd are synthesized with Web Audio; there are no audio files.
 
 For deeper changes:
